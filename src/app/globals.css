@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: #f6f8fb;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  color: #233043;
+  background:
+    radial-gradient(circle at top left, rgba(220, 238, 255, 0.85), transparent 34rem),
+    linear-gradient(135deg, #f8fbff 0%, #fbf7fb 45%, #f5fbf8 100%);
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  outline-offset: 3px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid #8bb8ff;
+}
+
+@layer components {
+  .page-shell {
+    @apply mx-auto w-full max-w-7xl px-4 py-5 sm:px-6 lg:px-8;
+  }
+
+  .panel {
+    @apply rounded-2xl border border-white/70 bg-white/85 shadow-soft backdrop-blur;
+  }
+
+  .soft-button {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-transparent px-4 py-2 text-sm font-semibold transition hover:-translate-y-0.5 disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .primary-button {
+    @apply soft-button bg-ink text-white shadow-soft hover:bg-slate-700;
+  }
+
+  .secondary-button {
+    @apply soft-button border-slate-200 bg-white text-ink hover:border-slate-300 hover:bg-slate-50;
+  }
+
+  .danger-button {
+    @apply soft-button bg-rose-600 text-white hover:bg-rose-700;
+  }
+}
